@@ -1,0 +1,17 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "no-inline-style": "off",
+    "no-trailing-whitespace": "off",
+    "void-style": "off",
+    "attribute-boolean-style": "off",
+    "doctype-style": "off",
+    "element-permitted-content": "off",
+    "prefer-native-element": "off",
+    "no-redundant-role": "off",
+    "heading-level": "off",
+    "svg-focusable": "off",
+    "long-title": "off",
+    "no-raw-characters": ["error", { "relaxed": true }]
+  }
+}

@@ -1,73 +1,61 @@
-# KikeGonRam.github.io
+# Portafolio de Luis Enrique González Ramírez
 
-# ❰LGR❱ · Portfolio — Luis Enrique González Ramírez
+[![CI](https://github.com/KikeGonRam/KikeGonRam.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/KikeGonRam/KikeGonRam.github.io/actions/workflows/ci.yml)
+[![Deploy](https://github.com/KikeGonRam/KikeGonRam.github.io/actions/workflows/static.yml/badge.svg)](https://github.com/KikeGonRam/KikeGonRam.github.io/actions/workflows/static.yml)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222?logo=githubpages&logoColor=white)
 
-> Portafolio personal desplegado en GitHub Pages · [kikegonram.github.io](https://kikegonram.github.io)
+Sitio personal publicado en [kikegonram.github.io](https://kikegonram.github.io): perfil, experiencia, proyectos (con UrbanBlade como caso principal), certificaciones y un CV imprimible.
 
----
+![Portada del portafolio](docs/capturas/portafolio-inicio.png)
+![Sección de flujo de trabajo y proyecto principal](docs/capturas/portafolio-proyectos.png)
 
-## 🧑‍💻 Sobre mí
+## Qué incluye
 
-Software Developer · T.S.U. titulado y actualmente cursando Ingeniería en Desarrollo y Gestión de Software @ UTVT · Full-Stack con Java, Spring Boot, Next.js y MySQL.
+- Portada con terminal animada y una terminal interactiva (`modo_cli()`) que responde a comandos como `help` o `neofetch`.
+- Secciones de experiencia, equipo, proyecto principal, proyectos públicos, stack y certificaciones.
+- Tema oscuro y claro, navegación con indicador de sección y animaciones al hacer scroll.
+- CV en [`cv.html`](cv.html) listo para imprimir, y en PDF (`Luis-Gonzalez-CV.pdf`).
+- Contacto por `mailto:`: no hay servidor ni formularios que envíen datos.
+- Metadatos para buscadores y redes (Open Graph, canonical, `sitemap.xml`, `robots.txt`).
 
----
-
-## 🚀 Tech Stack del portafolio
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-222?style=flat-square&logo=githubpages&logoColor=white)
-
----
-
-## 📁 Estructura
+## Estructura
 
 ```
-📦 kikegonram.github.io
-├── index.html          # Página principal
-├── cv.html             # Curriculum Vitae descargable
-├── css/
-│   └── styles.css      # Estilos · Dashboard de Servidor
-├── js/
-│   └── script.js       # Interacciones · Boot · Ticker · GitHub Stats
-└── images/
-    └── mi-foto.jpg     # Foto de perfil
+index.html             Pagina principal (estilos y scripts incluidos)
+cv.html                Curriculum para imprimir
+Luis-Gonzalez-CV.pdf   CV descargable
+images/                Foto y capturas de la app Android de UrbanBlade
+robots.txt, sitemap.xml
+scripts/check-site.py  Comprobaciones del sitio
+.htmlvalidate.json     Reglas de validacion HTML y accesibilidad
+docs/capturas/         Imagenes de este README
+.github/workflows/     CI y despliegue
 ```
 
----
+No hay dependencias ni paso de compilación: cada página es un único archivo HTML.
 
-## ✨ Features
+## Probar en local
 
-- **Boot loader** animado tipo terminal al cargar
-- **Sistema de partículas** interactivas con canvas en el hero
-- **Status ticker** superior con reloj en vivo
-- **Efecto glitch** y **typing effect** en el hero principal
-- **Métricas animadas** y scroll reveal por secciones
-- **GitHub Stats** y datos públicos integrados
-- **CV en página separada** con opción de imprimir o guardar PDF
-- Secciones: Sobre mí · Experiencia · Proyectos · Stack · GitHub · Blog · Contacto
+```bash
+python -m http.server 8000
+```
 
----
+Abre `http://localhost:8000`.
 
-## 💼 Proyectos en producción
+## Calidad
 
-| Proyecto | Rol | Stack |
-|---|---|---|
-| Plataforma de Pagos Institucional | Desarrollo en equipo | Next.js · TypeScript · TLS |
-| Portal Corporativo — Login principal | Desarrollo del login | Auth · TLS v2.5 |
+```bash
+npx html-validate index.html cv.html   # HTML y accesibilidad
+python scripts/check-site.py           # rutas, sitemap, alt de imagenes y emojis
+```
 
----
+La CI (`ci.yml`) ejecuta esas comprobaciones, revisa la sintaxis de los scripts y verifica los enlaces externos cada lunes y en cada pull request. El despliegue (`static.yml`) publica en GitHub Pages solo los archivos del sitio al hacer push a `main`.
 
-## 📬 Contacto
+Más detalles de seguridad en [SECURITY.md](SECURITY.md).
 
-- 📧 kikeramirez160418@gmail.com
-- 💼 [github.com/KikeGonRam](https://github.com/KikeGonRam)
-- 🔗 [linkedin.com/in/luisgonzalezramirez-dev](https://www.linkedin.com/in/luisgonzalezramirez-dev)
-- 📸 [@kike_gonzalez_16](https://instagram.com/kike_gonzalez_16)
+## Contacto
 
----
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=KikeGonRam&color=00d4ff&style=flat-square&label=Visitas+al+perfil" alt="Visitas"/>
-</p>
+[LinkedIn](https://www.linkedin.com/in/luisgonzalezramirez-dev) · [GitHub](https://github.com/KikeGonRam) · kikeramirez160418@gmail.com
