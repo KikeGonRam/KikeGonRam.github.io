@@ -342,7 +342,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
     <div class="tools">
       <a class="icon-btn" href="cv.html">CV</a>
       <button class="icon-btn" id="theme" type="button" aria-label="Cambiar tema claro u oscuro">◐</button>
-      <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="stages">☰</button>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="stages"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -350,7 +350,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
 <main id="main">
 <div class="wrap">
   <section class="hero" id="inicio">
-    <div class="term" aria-label="Terminal de presentación">
+    <div class="term" role="group" aria-label="Terminal de presentación">
       <div class="term-head"><b></b><b></b><b></b> kike@dev: ~</div>
       <div class="term-body">
         <div class="p">kike@dev<em>:~$</em> neofetch</div>
@@ -391,7 +391,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
     </div>
   </section>
 
-  <div class="nums" aria-label="Números">
+  <div class="nums" role="group" aria-label="Números">
     <div class="rv"><b>1,350</b><span>commits en UrbanBlade</span><small>web · API · Android · Terraform</small></div>
     <div class="rv"><b>821</b><span>commits en proyectos de equipo</span><small>16 repos privados de trabajo</small></div>
     <div class="rv"><b>11</b><span>certificados</span><small>Cisco Networking Academy + AWS</small></div>
@@ -489,7 +489,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
             <dt>Clientes</dt><dd>Nuxt 4 (PWA) · Kotlin + Jetpack Compose</dd>
             <dt>Operación</dt><dd>Docker · ECS Fargate · ECR · CloudFront · Terraform · GitHub Actions</dd>
           </dl>
-          <div class="commits" aria-label="Commits propios por repositorio">
+          <div class="commits" role="group" aria-label="Commits propios por repositorio">
             <div><b>546</b><span>web</span></div><div><b>436</b><span>API</span></div><div><b>322</b><span>Android</span></div><div><b>46</b><span>Terraform</span></div>
           </div>
         </div>
@@ -658,8 +658,9 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
     <form class="cli-form" id="cli-form" autocomplete="off">
       <label for="cli-input" class="p">kike@dev<em>:~$</em></label>
       <input id="cli-input" type="text" spellcheck="false" autocapitalize="off" aria-label="Comando">
+      <button type="submit" hidden>Ejecutar</button>
     </form>
-    <div class="cli-chips" id="cli-chips" aria-label="Comandos sugeridos"></div>
+    <div class="cli-chips" id="cli-chips" role="group" aria-label="Comandos sugeridos"></div>
   </div>
 </div>
 
@@ -833,7 +834,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
       history: { d: 'comandos usados', f: function () { hist.slice().reverse().forEach(function (h, i) { line({ t: '  ' + (i + 1) + '  ' + h, c: 'dim' }); }); } },
       clear: { d: 'limpia la pantalla', f: function () { body.textContent = ''; } },
       exit: { d: 'cierra la terminal', f: function () { close(); } },
-      sudo: { hidden: true, f: function () { line({ t: 'kike no está en el archivo sudoers. Este incidente será reportado. 🙂', c: 'err' }); } },
+      sudo: { hidden: true, f: function () { line({ t: 'kike no está en el archivo sudoers. Este incidente será reportado.', c: 'err' }); } },
       ls: { hidden: true, f: function () { C.proyectos.f(); } },
       ayuda: { hidden: true, f: function () { C.help.f(); } },
       salir: { hidden: true, f: function () { close(); } }

@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 14 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sitio:
+    name: HTML, accesibilidad y archivos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Validar HTML y accesibilidad
+        run: npx --yes html-validate@10 index.html cv.html
+      - name: Sintaxis de los scripts del sitio
+        run: |
+          python - <<'PY'
+          import re
+          text = open("index.html", encoding="utf-8").read()
+          for i, code in enumerate(re.findall(r"<script>(.*?)</script>", text, re.S)):
+              open(f"inline{i}.js", "w", encoding="utf-8").write(code)
+          PY
+          for f in inline*.js; do node --check "$f"; done
+      - name: Rutas, sitemap, alt y emojis
+        run: python scripts/check-site.py
+
+  enlaces:
+    name: Enlaces externos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --no-progress --max-retries 3 --timeout 20
+            --accept 200,206,301,302,403,429,999
+            --exclude '^mailto:' --exclude 'wa\.me' --exclude 'fonts\.g'
+            index.html cv.html
+          fail: true
