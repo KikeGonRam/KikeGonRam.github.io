@@ -148,7 +148,7 @@ section.s { padding: 72px 0; border-top: 1px solid var(--line); }
 .repos > a:hover { background: var(--p2); text-decoration: none; }
 .repos b { display: block; color: var(--ink); font: 600 14px var(--mono); }
 .repos span { font-size: 14px; color: var(--muted); }
-/* repos privados: el nombre conserva su enlace y se añade cómo pedir acceso */
+/* repos privados: el nombre va sin enlace (daría 404) y se añade cómo pedir acceso */
 .repos .priv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .repos .priv-top em { font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line-hi); border-radius: 99px; padding: 1px 8px; }
 .repos .ask { display: block; width: fit-content; margin-top: 6px; font: 13px var(--mono); }
@@ -525,12 +525,12 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
         </div>
       </div>
       <div class="repos">
-        <div><div class="priv-top"><a href="https://github.com/KikeGonRam/barber"><b>barber</b></a><em>privado</em></div><span>API REST · Laravel</span><a class="ask" aria-label="Solicitar acceso a barber por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20barber%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20barber%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
-        <div><div class="priv-top"><a href="https://github.com/KikeGonRam/frontend_Urbanblade"><b>frontend_Urbanblade</b></a><em>privado</em></div><span>Web y PWA · Nuxt</span><a class="ask" aria-label="Solicitar acceso a frontend_Urbanblade por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20frontend_Urbanblade%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20frontend_Urbanblade%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
+        <div><div class="priv-top"><b>barber</b><em>privado</em></div><span>API REST · Laravel</span><a class="ask" aria-label="Solicitar acceso a barber por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20barber%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20barber%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
+        <div><div class="priv-top"><b>frontend_Urbanblade</b><em>privado</em></div><span>Web y PWA · Nuxt</span><a class="ask" aria-label="Solicitar acceso a frontend_Urbanblade por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20frontend_Urbanblade%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20frontend_Urbanblade%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
         <a href="https://github.com/al140605/UrbanBladeMobile"><b>UrbanBladeMobile</b><span>App Android · Kotlin</span></a>
         <a href="https://github.com/al140605/barberterraform"><b>barberterraform</b><span>Infraestructura · Terraform</span></a>
-        <div><div class="priv-top"><a href="https://github.com/KikeGonRam/urbanblade-ci"><b>urbanblade-ci</b></a><em>privado</em></div><span>Pipelines · GitHub Actions</span><a class="ask" aria-label="Solicitar acceso a urbanblade-ci por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20urbanblade-ci%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20urbanblade-ci%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
-        <div><div class="priv-top"><a href="https://github.com/KikeGonRam/spark"><b>spark</b></a><em>privado</em></div><span>Analítica · PySpark</span><a class="ask" aria-label="Solicitar acceso a spark por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20spark%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20spark%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
+        <div><div class="priv-top"><b>urbanblade-ci</b><em>privado</em></div><span>Pipelines · GitHub Actions</span><a class="ask" aria-label="Solicitar acceso a urbanblade-ci por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20urbanblade-ci%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20urbanblade-ci%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
+        <div><div class="priv-top"><b>spark</b><em>privado</em></div><span>Analítica · PySpark</span><a class="ask" aria-label="Solicitar acceso a spark por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20spark%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20spark%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
       </div>
       <div class="shots">
         <figure><img src="images/app-inicio.jpg" alt="App Android de UrbanBlade: inicio con la próxima cita confirmada" width="360" height="720" loading="lazy"><figcaption>inicio</figcaption></figure>
@@ -791,7 +791,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
           .forEach(function (r) { var n = Math.round(r[1] / r[2] * 20); line([(r[0] + '                              ').slice(0, 31), { t: '█'.repeat(n), c: 'hl' }, { t: '░'.repeat(20 - n), c: 'dim' }, ' ' + r[1] + '/' + r[2]]); });
       } },
       proyectos: { d: 'ls ~/proyectos', f: function () { lines([
-        [gh('KikeGonRam/barber', 'urbanblade/'), { t: '      API, web, Android, IaC y CI/CD en AWS', c: 'dim' }, PRIV],
+        ['urbanblade/', { t: '      API, web, Android, IaC y CI/CD en AWS', c: 'dim' }, PRIV],
         [gh('KikeGonRam/dbmonitor', 'dbmonitor/'), { t: '       observabilidad MySQL/MongoDB', c: 'dim' }],
         [gh('KikeGonRam/RAG', 'rag/'), { t: '             IA local con FastAPI, ChromaDB y Ollama', c: 'dim' }],
         [gh('KikeGonRam/vulncore', 'vulncore/'), { t: '        escáner con cruce de CVE (Go, Rust)', c: 'dim' }],
@@ -800,11 +800,11 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
         ['escribe ', { t: 'urbanblade', c: 'ok' }, ' para ver el detalle del proyecto principal']]); } },
       urbanblade: { d: 'detalle de UrbanBlade', f: function () { lines([
         [{ t: 'UrbanBlade', c: 'hl' }, ' — reservas, agenda, pagos e inventario con paneles por rol'],
-        ['  api      ', gh('KikeGonRam/barber', 'barber'), PRIV, { t: '  Laravel 13 · MongoDB · Redis · Stripe', c: 'dim' }],
-        ['  web      ', gh('KikeGonRam/frontend_Urbanblade', 'frontend_Urbanblade'), PRIV, { t: '  Nuxt 4 · PWA', c: 'dim' }],
+        ['  api      ', 'barber', PRIV, { t: '  Laravel 13 · MongoDB · Redis · Stripe', c: 'dim' }],
+        ['  web      ', 'frontend_Urbanblade', PRIV, { t: '  Nuxt 4 · PWA', c: 'dim' }],
         ['  android  ', gh('al140605/UrbanBladeMobile', 'UrbanBladeMobile'), { t: '  Kotlin · Compose', c: 'dim' }],
         ['  infra    ', gh('al140605/barberterraform', 'barberterraform'), { t: '  Terraform · ECS · ECR · CloudFront', c: 'dim' }],
-        ['  ci       ', gh('KikeGonRam/urbanblade-ci', 'urbanblade-ci'), PRIV, { t: '  GitHub Actions', c: 'dim' }],
+        ['  ci       ', 'urbanblade-ci', PRIV, { t: '  GitHub Actions', c: 'dim' }],
         ['  acceso   ', { t: 'solicitar acceso a los repos privados', href: ACCESO }],
         ['  estado   ', { t: '✓ finalizado en diciembre de 2026', c: 'ok' }]]); } },
       deploy: { d: 'simula un despliegue', f: function () {

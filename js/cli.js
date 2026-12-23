@@ -69,9 +69,9 @@
     projects: () => '~/payments-platform/   Plataforma de Pagos Institucional - Next.js, TypeScript, TLS\n' +
       '~/corporate-portal/    Portal Corporativo (Login)   - Next.js, TLS, Auth\n' +
       '~/urbanblade/          Web + Mobile + ML - ' +
-        '<a href="https://github.com/KikeGonRam/barber" target="_blank" rel="noopener noreferrer">barber</a> . ' +
+        'barber . ' +
         '<a href="https://github.com/KikeGonRam/mobil" target="_blank" rel="noopener noreferrer">mobil</a> . ' +
-        '<a href="https://github.com/KikeGonRam/spark" target="_blank" rel="noopener noreferrer">spark</a>\n' +
+        'spark\n' +
       'dbmonitor/             Observabilidad MySQL/MongoDB - ' +
         '<a href="https://github.com/KikeGonRam/dbmonitor" target="_blank" rel="noopener noreferrer">GitHub</a>\n' +
       'vulncore/              Escaner de vulnerabilidades - ' +
