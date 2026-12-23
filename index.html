@@ -144,11 +144,15 @@ section.s { padding: 72px 0; border-top: 1px solid var(--line); }
 .arch .w { fill: none; stroke: var(--blue2); stroke-width: 2; stroke-dasharray: 6 7; animation: flow 1.2s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -13; } }
 .repos { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-.repos a { padding: 16px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--text); }
-.repos a:nth-child(3n) { border-right: 0; }
-.repos a:hover { background: var(--p2); text-decoration: none; }
+.repos > * { padding: 16px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--text); }
+.repos > :nth-child(3n) { border-right: 0; }
+.repos > a:hover { background: var(--p2); text-decoration: none; }
 .repos b { display: block; color: var(--ink); font: 600 14px var(--mono); }
 .repos span { font-size: 14px; color: var(--muted); }
+/* repos privados: el nombre conserva su enlace y se añade cómo pedir acceso */
+.repos .priv-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.repos .priv-top em { font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line-hi); border-radius: 99px; padding: 1px 8px; }
+.repos .ask { display: block; width: fit-content; margin-top: 6px; font: 13px var(--mono); }
 
 /* proyectos */
 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -302,7 +306,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
   .certs { grid-template-columns: 1fr !important; }
   .nums b { font-size: 30px; }
   .activity li { grid-template-columns: 1fr auto; } .activity .when { grid-column: 1 / -1; }
-  .repos a { border-right: 0; }
+  .repos > * { border-right: 0; }
   .neo { grid-template-columns: 80px 1fr; gap: 12px; } .neo img { width: 80px; height: 80px; }
   .neo .k { width: 74px; }
   .term-body { font-size: 12.5px; padding: 16px; }
@@ -522,12 +526,12 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
         </div>
       </div>
       <div class="repos">
-        <a href="https://github.com/KikeGonRam/barber"><b>barber</b><span>API REST · Laravel</span></a>
-        <a href="https://github.com/KikeGonRam/frontend_Urbanblade"><b>frontend_Urbanblade</b><span>Web y PWA · Nuxt</span></a>
+        <div><div class="priv-top"><a href="https://github.com/KikeGonRam/barber"><b>barber</b></a><em>privado</em></div><span>API REST · Laravel</span><a class="ask" aria-label="Solicitar acceso a barber por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20barber%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20barber%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
+        <div><div class="priv-top"><a href="https://github.com/KikeGonRam/frontend_Urbanblade"><b>frontend_Urbanblade</b></a><em>privado</em></div><span>Web y PWA · Nuxt</span><a class="ask" aria-label="Solicitar acceso a frontend_Urbanblade por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20frontend_Urbanblade%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20frontend_Urbanblade%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
         <a href="https://github.com/al140605/UrbanBladeMobile"><b>UrbanBladeMobile</b><span>App Android · Kotlin</span></a>
         <a href="https://github.com/al140605/barberterraform"><b>barberterraform</b><span>Infraestructura · Terraform</span></a>
-        <a href="https://github.com/KikeGonRam/urbanblade-ci"><b>urbanblade-ci</b><span>Pipelines · GitHub Actions</span></a>
-        <a href="https://github.com/KikeGonRam/spark"><b>spark</b><span>Analítica · PySpark</span></a>
+        <div><div class="priv-top"><a href="https://github.com/KikeGonRam/urbanblade-ci"><b>urbanblade-ci</b></a><em>privado</em></div><span>Pipelines · GitHub Actions</span><a class="ask" aria-label="Solicitar acceso a urbanblade-ci por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20urbanblade-ci%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20urbanblade-ci%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
+        <div><div class="priv-top"><a href="https://github.com/KikeGonRam/spark"><b>spark</b></a><em>privado</em></div><span>Analítica · PySpark</span><a class="ask" aria-label="Solicitar acceso a spark por correo" href="mailto:kikeramirez160418@gmail.com?subject=Solicitud%20de%20acceso%3A%20spark%20-%20UrbanBlade&amp;body=Hola%2C%20Luis%3A%0D%0A%0D%0AMe%20gustar%C3%ADa%20ver%20el%20repositorio%20spark%20de%20UrbanBlade.%0D%0A%0D%0ANombre%3A%20%0D%0AUsuario%20de%20GitHub%3A%20%0D%0AMotivo%3A%20">solicitar acceso →</a></div>
       </div>
       <div class="shots">
         <figure><img src="images/app-inicio.jpg" alt="App Android de UrbanBlade: inicio con la próxima cita confirmada" width="360" height="720" loading="lazy"><figcaption>inicio</figcaption></figure>
@@ -758,6 +762,9 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
     }
     function lines(arr) { arr.forEach(line); }
     function gh(repo, label) { return { t: label || repo, href: 'https://github.com/' + repo }; }
+    var PRIV = { t: ' [privado]', c: 'hl' };
+    var ACCESO = 'mailto:kikeramirez160418@gmail.com?subject=' + encodeURIComponent('Solicitud de acceso a los repositorios de UrbanBlade') +
+      '&body=' + encodeURIComponent('Hola, Luis:\r\n\r\nMe gustaría ver los repositorios privados de UrbanBlade.\r\n\r\nRepositorio: \r\nNombre: \r\nUsuario de GitHub: \r\nMotivo: ');
 
     var C = {
       help: { d: 'lista de comandos', f: function () {
@@ -785,7 +792,7 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
           .forEach(function (r) { var n = Math.round(r[1] / r[2] * 20); line([(r[0] + '                              ').slice(0, 31), { t: '█'.repeat(n), c: 'hl' }, { t: '░'.repeat(20 - n), c: 'dim' }, ' ' + r[1] + '/' + r[2]]); });
       } },
       proyectos: { d: 'ls ~/proyectos', f: function () { lines([
-        [gh('KikeGonRam/barber', 'urbanblade/'), { t: '      API, web, Android, IaC y CI/CD en AWS', c: 'dim' }],
+        [gh('KikeGonRam/barber', 'urbanblade/'), { t: '      API, web, Android, IaC y CI/CD en AWS', c: 'dim' }, PRIV],
         [gh('KikeGonRam/dbmonitor', 'dbmonitor/'), { t: '       observabilidad MySQL/MongoDB', c: 'dim' }],
         [gh('KikeGonRam/RAG', 'rag/'), { t: '             IA local con FastAPI, ChromaDB y Ollama', c: 'dim' }],
         [gh('KikeGonRam/vulncore', 'vulncore/'), { t: '        escáner con cruce de CVE (Go, Rust)', c: 'dim' }],
@@ -794,11 +801,12 @@ kbd { font: 12px var(--mono); border: 1px solid var(--line-hi); border-bottom-wi
         ['escribe ', { t: 'urbanblade', c: 'ok' }, ' para ver el detalle del proyecto principal']]); } },
       urbanblade: { d: 'detalle de UrbanBlade', f: function () { lines([
         [{ t: 'UrbanBlade', c: 'hl' }, ' — reservas, agenda, pagos e inventario con paneles por rol'],
-        ['  api      ', gh('KikeGonRam/barber', 'barber'), { t: '  Laravel 13 · MongoDB · Redis · Stripe', c: 'dim' }],
-        ['  web      ', gh('KikeGonRam/frontend_Urbanblade', 'frontend_Urbanblade'), { t: '  Nuxt 4 · PWA', c: 'dim' }],
+        ['  api      ', gh('KikeGonRam/barber', 'barber'), PRIV, { t: '  Laravel 13 · MongoDB · Redis · Stripe', c: 'dim' }],
+        ['  web      ', gh('KikeGonRam/frontend_Urbanblade', 'frontend_Urbanblade'), PRIV, { t: '  Nuxt 4 · PWA', c: 'dim' }],
         ['  android  ', gh('al140605/UrbanBladeMobile', 'UrbanBladeMobile'), { t: '  Kotlin · Compose', c: 'dim' }],
         ['  infra    ', gh('al140605/barberterraform', 'barberterraform'), { t: '  Terraform · ECS · ECR · CloudFront', c: 'dim' }],
-        ['  ci       ', gh('KikeGonRam/urbanblade-ci', 'urbanblade-ci'), { t: '  GitHub Actions', c: 'dim' }],
+        ['  ci       ', gh('KikeGonRam/urbanblade-ci', 'urbanblade-ci'), PRIV, { t: '  GitHub Actions', c: 'dim' }],
+        ['  acceso   ', { t: 'solicitar acceso a los repos privados', href: ACCESO }],
         ['  sitio    ', { t: 'urbanblade.com.mx', href: 'https://urbanblade.com.mx/' }]]); } },
       deploy: { d: 'simula un despliegue', f: function () {
         var steps = ['git push origin main', '✓ pruebas (PHPUnit · Vitest · Playwright)', '✓ CodeQL y auditoría de dependencias', '✓ imagen Docker → ECR', '✓ ECS Fargate: servicio actualizado', '→ https://urbanblade.com.mx'];
