@@ -27,16 +27,19 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validar HTML y accesibilidad
-        run: npx --yes html-validate@10 index.html cv.html
+        run: npx --yes html-validate@10 index.html cv.html caso-devsecops.html
       - name: Sintaxis de los scripts del sitio
         run: |
           python - <<'PY'
           import re
-          text = open("index.html", encoding="utf-8").read()
-          for i, code in enumerate(re.findall(r"<script>(.*?)</script>", text, re.S)):
-              open(f"inline{i}.js", "w", encoding="utf-8").write(code)
+          from pathlib import Path
+
+          for page in ("index.html", "cv.html", "caso-devsecops.html"):
+              text = Path(page).read_text(encoding="utf-8")
+              for i, code in enumerate(re.findall(r"<script>(.*?)</script>", text, re.S)):
+                  Path(f"inline-{Path(page).stem}-{i}.js").write_text(code, encoding="utf-8")
           PY
-          for f in inline*.js; do node --check "$f"; done
+          for f in inline-*.js; do node --check "$f"; done
       - name: Rutas, sitemap, alt y emojis
         run: python scripts/check-site.py
 
@@ -51,5 +54,5 @@ jobs:
             --no-progress --max-retries 3 --timeout 20
             --accept 200,206,301,302,403,429,999
             --exclude '^mailto:' --exclude 'wa\.me' --exclude 'fonts\.g'
-            index.html cv.html
+            index.html cv.html caso-devsecops.html
           fail: true

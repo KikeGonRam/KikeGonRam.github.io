@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "cv.html"]
+PAGES = ["index.html", "cv.html", "caso-devsecops.html"]
 # Emojis reales. Los simbolos tipograficos del diseno (check, cruz, corchetes) no cuentan.
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u26FF\u2705\u274C\u2728\u2B50]")
 ATTR = re.compile(r'(?:href|src)="([^"]+)"')

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Caso de estudio del laboratorio DevSecOps: controles, resultados locales, evidencia y alcance ético.">
+  <meta name="theme-color" content="#05070B">
+  <title>Laboratorio DevSecOps · KikeGonRam</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05070B; --p1: #080B12; --p2: #0E1626; --line: #1C2638; --line-hi: #263248;
+      --ink: #F5F7FC; --text: #C5D2E6; --muted: #8494AD;
+      --blue: #1769FF; --blue2: #3986FF; --cyan: #67E8F9; --green: #28C840;
+      --mono: "JetBrains Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+      --sans: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #F6F8FC; --p1: #FFFFFF; --p2: #EEF3FB; --line: #DCE3EE; --line-hi: #C9D4E5;
+      --ink: #0B1220; --text: #2A3648; --muted: #5B6B82;
+      --blue: #1458D6; --blue2: #1769FF; --cyan: #0E7490;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.65 var(--sans); }
+    a { color: var(--blue2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+    .skip { position: absolute; top: 8px; left: 8px; z-index: 2; padding: 8px 12px; transform: translateY(-150%); background: var(--p1); border: 1px solid var(--line-hi); border-radius: 8px; }
+    .skip:focus { transform: translateY(0); }
+    .wrap { width: min(100% - 40px, 1040px); margin-inline: auto; }
+    .top { border-bottom: 1px solid var(--line); background: var(--p1); }
+    .top-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { color: var(--ink); font: 700 15px var(--mono); letter-spacing: .04em; }
+    .brand em { color: var(--cyan); font-style: normal; }
+    .top-links { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+    .theme { padding: 8px 10px; color: var(--ink); background: var(--p2); border: 1px solid var(--line-hi); border-radius: 8px; font: 500 13px var(--mono); cursor: pointer; }
+    .theme:active { transform: scale(.97); }
+    main { padding: 64px 0 80px; }
+    .eyebrow, .mono { font-family: var(--mono); }
+    .eyebrow { color: var(--cyan); font-size: 13px; letter-spacing: .04em; }
+    h1, h2, h3 { color: var(--ink); line-height: 1.15; }
+    h1 { max-width: 760px; margin: 12px 0 16px; font-size: clamp(38px, 7vw, 68px); letter-spacing: -.045em; }
+    h1 span, h2 span { color: var(--blue2); }
+    .intro { max-width: 72ch; color: var(--text); font-size: 19px; }
+    .date { color: var(--muted); font: 13px var(--mono); }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 32px 0; }
+    .metric, .panel, .step, .control, .evidence { background: var(--p1); border: 1px solid var(--line); border-radius: 12px; }
+    .metric { padding: 17px 18px; }
+    .metric dt { color: var(--muted); font-size: 13px; }
+    .metric dd { margin: 4px 0 0; color: var(--ink); font: 700 clamp(21px, 3vw, 28px) var(--mono); }
+    .panel { padding: 22px 24px; }
+    .notice { border-left: 3px solid var(--cyan); }
+    .notice h2, .section-title { margin: 0 0 10px; font-size: 23px; }
+    .notice p, .section-intro { margin: 0; color: var(--text); }
+    section { margin-top: 56px; }
+    .section-title { font-size: clamp(25px, 4vw, 34px); }
+    .section-intro { max-width: 72ch; margin-bottom: 20px; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .step { position: relative; min-height: 148px; padding: 18px; }
+    .step-num { color: var(--cyan); font: 13px var(--mono); }
+    .step h3, .control h3, .evidence h3 { margin: 9px 0 6px; font-size: 18px; }
+    .step p, .control p, .evidence p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .control { padding: 19px; }
+    .control h3 { margin-top: 0; }
+    .control-note { margin-top: 16px; }
+    .results { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .evidence { padding: 20px; }
+    .evidence h3 { margin-top: 0; }
+    .evidence p + p { margin-top: 10px; }
+    .evidence a { font-weight: 600; }
+    .limit-list { margin: 12px 0 0; padding-left: 22px; }
+    .limit-list li + li { margin-top: 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 15px; border: 1px solid var(--line-hi); border-radius: 9px; color: var(--ink); background: var(--p2); font-weight: 600; }
+    .button.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+    footer { padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 32px, 1040px); }
+      main { padding-top: 42px; }
+      .top-inner { min-height: 60px; }
+      .top-links { gap: 10px; font-size: 13px; }
+      .metrics, .flow, .controls, .results { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      section { margin-top: 42px; }
+      .panel { padding: 19px; }
+    }
+    @media (max-width: 420px) {
+      .top-links a:nth-child(2) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('tema');
+      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html" aria-label="KikeGonRam, inicio"><em>❰</em>LGR<em>❱</em></a>
+      <nav class="top-links" aria-label="Navegación principal">
+        <a href="index.html#proyectos">Portafolio</a>
+        <a href="https://github.com/KikeGonRam/cloud-devsecops-lab" target="_blank" rel="noopener noreferrer">Repositorio</a>
+        <button class="theme" id="theme" type="button" aria-label="Cambiar tema claro u oscuro">◐ Tema</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="wrap">
+      <header>
+        <p class="eyebrow">CASO DE ESTUDIO · DEVSECOPS</p>
+        <h1>Seguridad integrada al <span>ciclo de desarrollo</span></h1>
+        <p class="intro">Un laboratorio local compara una aplicación de demostración deliberadamente vulnerable con su versión corregida y automatiza controles para comprobar la diferencia.</p>
+        <p class="date">EVIDENCIA LOCAL · ACTUALIZADA EL <time datetime="2026-12-30">30 DIC 2026</time></p>
+      </header>
+
+      <dl class="metrics">
+        <div class="metric"><dt>Pruebas aprobadas</dt><dd>95</dd></div>
+        <div class="metric"><dt>Cobertura total</dt><dd>96.56%</dd></div>
+        <div class="metric"><dt>Formato verificado</dt><dd>52 archivos</dd></div>
+      </dl>
+
+      <aside class="panel notice" aria-labelledby="scope-title">
+        <h2 id="scope-title">Alcance responsable</h2>
+        <p>Es un proyecto de aprendizaje, no un producto listo para producción. Las demostraciones vulnerables se mantienen aisladas y las validaciones se limitan al laboratorio propio, sin datos reales ni sistemas de terceros. No se conectó a infraestructura laboral o de terceros ni se desplegó en una cuenta cloud real.</p>
+      </aside>
+
+      <section aria-labelledby="architecture-title">
+        <p class="eyebrow">01 / FLUJO</p>
+        <h2 class="section-title" id="architecture-title">Arquitectura del laboratorio</h2>
+        <p class="section-intro">Los cambios pasan por trabajos de validación independientes. Los resultados se reúnen para facilitar su revisión; la infraestructura se prueba con configuración local y un proveedor simulado.</p>
+        <div class="flow">
+          <div class="step"><span class="step-num">01</span><h3>Cambio</h3><p>Variantes de demostración vulnerable y corregida.</p></div>
+          <div class="step"><span class="step-num">02</span><h3>Controles</h3><p>Pruebas, calidad, código, dependencias e infraestructura.</p></div>
+          <div class="step"><span class="step-num">03</span><h3>Validación</h3><p>Puertas separadas y criterios esperados para cada variante.</p></div>
+          <div class="step"><span class="step-num">04</span><h3>Resultados</h3><p>Informes y tablero local para revisar los hallazgos.</p></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="controls-title">
+        <p class="eyebrow">02 / CONTROLES</p>
+        <h2 class="section-title" id="controls-title">Qué valida el pipeline</h2>
+        <div class="controls">
+          <div class="control"><h3>Calidad y pruebas</h3><p>Formato, estilo y pruebas automatizadas de la aplicación.</p></div>
+          <div class="control"><h3>Código y dependencias</h3><p>Revisión preventiva de patrones de riesgo y componentes con avisos conocidos.</p></div>
+          <div class="control"><h3>Infraestructura</h3><p>Revisión declarativa y validación con recursos simulados, sin aplicar cambios reales.</p></div>
+          <div class="control"><h3>Permisos del pipeline</h3><p>Comprobaciones de configuración para reducir errores de permisos y ejecución.</p></div>
+        </div>
+        <p class="section-intro control-note">Las demostraciones comprueban que los controles reconozcan los hallazgos previstos y que la versión corregida supere sus puertas sin hallazgos inesperados. La publicación documentada requiere ejecución manual y está limitada a la rama principal.</p>
+      </section>
+
+      <section aria-labelledby="evidence-title">
+        <p class="eyebrow">03 / EVIDENCIA</p>
+        <h2 class="section-title" id="evidence-title">Resultados verificables</h2>
+        <div class="results">
+          <article class="evidence">
+            <h3>Validación local · 30 dic 2026</h3>
+            <p>Ruff no reportó hallazgos; el chequeo de formato encontró 52 archivos conformes. Pytest aprobó 95 pruebas y registró 96.56 % de cobertura, superior al mínimo configurado de 85 %.</p>
+            <p>La ejecución cubrió las suites unitarias y de integración de la aplicación segura y del orquestador. No se ejecutó la suite de aceptación que ejercita los ejemplos vulnerables.</p>
+          </article>
+          <article class="evidence">
+            <h3>Integración continua</h3>
+            <p>Las ejecuciones consultadas completaron correctamente en las fechas indicadas. Son resultados puntuales, no una garantía de ejecuciones futuras.</p>
+            <p><a href="https://github.com/KikeGonRam/cloud-devsecops-lab/actions/runs/52787539677" target="_blank" rel="noopener noreferrer">Ejecución nocturna · 30 dic 2026</a><br><a href="https://github.com/KikeGonRam/cloud-devsecops-lab/actions/runs/52036199799" target="_blank" rel="noopener noreferrer">Ejecución de controles · 27 dic 2026</a></p>
+          </article>
+          <article class="evidence">
+            <h3>Tablero histórico · 25 dic 2026</h3>
+            <p>La captura documenta 717 hallazgos asociados al activo vulnerable y 1 al activo seguro en esa importación. El total vulnerable incluye repeticiones por paquete; no representa 717 vulnerabilidades únicas ni un conteo actualizado.</p>
+            <p><a href="https://github.com/KikeGonRam/cloud-devsecops-lab/blob/main/docs/assets/capturas/tablero.png" target="_blank" rel="noopener noreferrer">Consultar captura histórica del tablero</a></p>
+          </article>
+          <article class="evidence">
+            <h3>Corrección documentada</h3>
+            <p>La documentación del proyecto registra que Trivy bloqueó inicialmente una imagen considerada segura por vulnerabilidades con parche en su imagen base; la corrección documentada permitió superar esa puerta.</p>
+            <p>No se reconstruyó ni publicó la imagen durante esta revisión.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="limits-title">
+        <p class="eyebrow">04 / LÍMITES</p>
+        <h2 class="section-title" id="limits-title">Qué demuestra y qué no</h2>
+        <div class="panel">
+          <p>Los resultados corresponden a la versión y al entorno indicados en cada evidencia. No constituyen una certificación, auditoría de producción ni autorización para evaluar sistemas externos.</p>
+          <ul class="limit-list">
+            <li>La infraestructura se validó con simulación; no se creó ni modificó una cuenta cloud real.</li>
+            <li>Las ejecuciones futuras pueden cambiar al actualizar código, dependencias o bases de avisos.</li>
+            <li>Los siguientes pasos son conservar fecha, versión y evidencia; repetir validaciones tras cambios; y solicitar revisión por pares dentro del alcance del laboratorio.</li>
+            <li>Un posible laboratorio cloud queda como idea futura, condicionado a una cuenta propia aislada, estimación de costos y aprobación expresa.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="actions">
+        <a class="button primary" href="https://github.com/KikeGonRam/cloud-devsecops-lab" target="_blank" rel="noopener noreferrer">Ver repositorio del laboratorio</a>
+        <a class="button" href="index.html#proyectos">Volver al portafolio</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>© 2026 Luis Enrique González Ramírez</span><span>Laboratorio local · uso ético y autorizado</span></div>
+  </footer>
+  <script>
+    var themeButton = document.getElementById('theme');
+    function updateThemeLabel() {
+      themeButton.setAttribute('aria-label', document.documentElement.dataset.theme === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    }
+    updateThemeLabel();
+    themeButton.addEventListener('click', function () {
+      var root = document.documentElement;
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = next;
+      try { localStorage.setItem('tema', next); } catch (error) {}
+      updateThemeLabel();
+    });
+  </script>
+</body>
+</html>

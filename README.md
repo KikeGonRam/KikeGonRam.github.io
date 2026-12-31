@@ -26,6 +26,7 @@ Sitio personal publicado en [kikegonram.github.io](https://kikegonram.github.io)
 ```
 index.html             Pagina principal (estilos y scripts incluidos)
 cv.html                Curriculum para imprimir
+caso-devsecops.html    Caso de estudio del laboratorio DevSecOps
 Luis-Gonzalez-CV.pdf   CV descargable
 images/                Foto y capturas de la app Android de UrbanBlade
 robots.txt, sitemap.xml
@@ -48,7 +49,7 @@ Abre `http://localhost:8000`.
 ## Calidad
 
 ```bash
-npx html-validate index.html cv.html   # HTML y accesibilidad
+npx html-validate index.html cv.html caso-devsecops.html   # HTML y accesibilidad
 python scripts/check-site.py           # rutas, sitemap, alt de imagenes y emojis
 ```
 
